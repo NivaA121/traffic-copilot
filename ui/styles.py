@@ -313,5 +313,266 @@ div[data-testid="stChatMessage"] {
     color: #202124;
     font-weight: 500;
 }
+
+/* ── Decision Impact Simulator ────────────────────────── */
+.sim-header {
+    margin-bottom: 0.75rem;
+}
+.sim-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #202124;
+    letter-spacing: -0.01em;
+}
+.sim-subtitle {
+    font-size: 0.78rem;
+    color: #5f6368;
+    margin-top: 2px;
+}
+
+/* Impact statement banner */
+.sim-impact-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+    border: 1.5px solid #34a853;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0.75rem 0;
+    animation: sim-fade-in 0.5s ease;
+}
+.sim-impact-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+.sim-impact-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.45;
+    flex: 1;
+}
+.sim-conf-badge {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-top: 2px;
+}
+.conf-high   { background: #e6f4ea; color: #137333; }
+.conf-medium { background: #fef7e0; color: #b06000; }
+.conf-low    { background: #fce8e6; color: #c5221f; }
+
+/* Big metric cards */
+.sim-big-metric {
+    border-radius: 10px;
+    padding: 18px 14px;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    animation: sim-slide-up 0.4s ease;
+}
+.sim-big-metric.green {
+    background: linear-gradient(135deg, #d7f5e3 0%, #b8f0cc 100%);
+    border: 1.5px solid #34a853;
+}
+.sim-big-metric.blue {
+    background: linear-gradient(135deg, #d2e8fc 0%, #b3d9fa 100%);
+    border: 1.5px solid #1a73e8;
+}
+.sim-big-metric.amber {
+    background: linear-gradient(135deg, #fff3cc 0%, #ffe799 100%);
+    border: 1.5px solid #f9ab00;
+}
+.sim-big-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #202124;
+    line-height: 1.1;
+}
+.sim-big-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+/* Before / After comparison panels */
+.sim-panel {
+    border-radius: 10px;
+    padding: 14px 16px;
+    animation: sim-fade-in 0.5s ease;
+}
+.before-panel {
+    background: #fff8f8;
+    border: 1.5px solid #ea4335;
+}
+.after-panel {
+    background: #f0fbf4;
+    border: 1.5px solid #34a853;
+}
+.sim-panel-header {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    color: #3c4043;
+}
+.sim-metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.sim-metric-label {
+    font-size: 0.78rem;
+    color: #5f6368;
+    font-weight: 500;
+}
+.sim-metric-val {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+.sim-metric-val.bad  { color: #c5221f; }
+.sim-metric-val.good { color: #137333; }
+
+/* Arrow separator */
+.sim-arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 1.6rem;
+    color: #9aa0a6;
+    padding-top: 40px;
+}
+
+/* Placeholder state */
+.sim-placeholder {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #5f6368;
+}
+.sim-placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+}
+.sim-placeholder-text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #3c4043;
+}
+.sim-placeholder-hint {
+    font-size: 0.78rem;
+    color: #9aa0a6;
+    margin-top: 0.3rem;
+}
+
+/* Animations */
+@keyframes sim-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sim-slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Structured Reasoning (Chain-of-Thought) ──────────── */
+.reasoning-card {
+    background: #f8f9ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0.6rem 0;
+    overflow: hidden;
+    animation: sim-fade-in 0.4s ease;
+}
+.reasoning-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #eef2ff 0%, #e8f0fe 100%);
+    border-bottom: 1px solid #c7d2fe;
+}
+.reasoning-card-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #3730a3;
+}
+.reasoning-card-body {
+    padding: 12px 16px;
+}
+.reasoning-why {
+    font-size: 0.84rem;
+    color: #374151;
+    line-height: 1.55;
+}
+.reasoning-why strong {
+    color: #3730a3;
+    font-weight: 600;
+}
+
+/* Reasoning chain steps */
+.reasoning-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 4px 0;
+    background: #f8f9ff;
+    border-left: 3px solid #818cf8;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    color: #374151;
+    line-height: 1.5;
+    animation: sim-slide-up 0.3s ease;
+}
+.reasoning-step::before {
+    content: "→";
+    color: #6366f1;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Confidence row (used in tabs) */
+.reasoning-confidence-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    animation: sim-fade-in 0.4s ease;
+}
+.reasoning-conf-rationale {
+    font-size: 0.78rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Inline WHY explanations */
+.reasoning-why-inline {
+    font-size: 0.8rem;
+    color: #4b5563;
+    line-height: 1.45;
+    margin-top: 2px;
+}
+.reasoning-why-inline em {
+    color: #4338ca;
+}
+
 </style>
 """

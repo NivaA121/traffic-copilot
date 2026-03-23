@@ -1,1 +1,12 @@
-.streamlit/secrets.toml 
+# .streamlit/secrets.toml 
+
+
+__pycache__/
+*.pyc
+.env
+.venv
+node_modules/
+dist/
+.streamlit/secrets.toml
+.vscode/
+.DS_Store

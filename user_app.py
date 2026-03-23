@@ -144,25 +144,16 @@ if find_btn and both_set:
         # For each active incident, request a reroute from the backend
         # Use the first active incident as the crash point (or fallback to direct)
         if active_incidents:
-            from services.api_client import create_incident as api_create, analyze_incident as api_analyze
+            from services.api_client import safe_route
 
-            # Create a temporary query incident to use the routing engine
-            result_data = {
-                "crash_lat": active_incidents[0]["crash_lat"],
-                "crash_lng": active_incidents[0]["crash_lng"],
-                "start_lat": st.session_state.u_start_lat,
-                "start_lng": st.session_state.u_start_lng,
-                "end_lat": st.session_state.u_end_lat,
-                "end_lng": st.session_state.u_end_lng,
-                "vehicle_type": "Car",
-                "lanes_affected": str(active_incidents[0].get("lanes_affected", "1")),
-                "traffic_density": active_incidents[0].get("traffic_density", "Moderate"),
-                "weather": active_incidents[0].get("weather", "Clear"),
-                "notes": "User route query",
-            }
-            inc_resp = api_create(result_data)
-            inc_id = inc_resp["incident_id"]
-            result = api_analyze(inc_id, result_data["traffic_density"])
+            # Get safe routes avoiding all active crashes natively
+            result = safe_route(
+                start_lat=st.session_state.u_start_lat,
+                start_lng=st.session_state.u_start_lng,
+                end_lat=st.session_state.u_end_lat,
+                end_lng=st.session_state.u_end_lng,
+                traffic_density="Moderate"  # Could make this an option
+            )
             st.session_state.u_routes = result.get("routes", [])
         else:
             # No incidents — just show the direct route

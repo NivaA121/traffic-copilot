@@ -2,12 +2,14 @@
 services/api_client.py — HTTP client for the FastAPI backend.
 
 The Streamlit admin app calls these instead of importing services directly.
-Requires the backend to be running: uvicorn backend.main:app --port 8000
+# Requires the backend to be running: uvicorn backend.main:app --port 8000
+Requires the backend to be running: uvicorn backend.main:app --port 8080
 """
 
 import requests
 
-API_BASE = "http://localhost:8080"
+# API_BASE = "http://localhost:8080"
+API_BASE = "http://127.0.0.1:8080"
 
 
 def _url(path: str) -> str:
@@ -80,6 +82,19 @@ def preview_route(start_lat: float, start_lng: float,
     }, timeout=15)
     if resp.status_code == 404:
         return None
+    resp.raise_for_status()
+    return resp.json()
+
+
+def safe_route(start_lat: float, start_lng: float,
+               end_lat: float, end_lng: float,
+               traffic_density: str = "Moderate") -> dict:
+    """POST /routes/safe — routes avoiding ALL active incident crash zones."""
+    resp = requests.post(_url("/routes/safe"), json={
+        "start_lat": start_lat, "start_lng": start_lng,
+        "end_lat": end_lat, "end_lng": end_lng,
+        "traffic_density": traffic_density,
+    }, timeout=60)
     resp.raise_for_status()
     return resp.json()
 

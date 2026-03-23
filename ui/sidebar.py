@@ -95,6 +95,14 @@ def render_sidebar():
         "weather": weather,
         "notes": notes,
     }
+
+    # Persist form values to session state so other panels (e.g. Simulator) can read them
+    st.session_state.form_vehicle_type = vehicle_type
+    st.session_state.form_lanes_affected = str(lanes_affected)
+    st.session_state.form_traffic_density = traffic_density
+    st.session_state.form_weather = weather
+    st.session_state.form_notes = notes
+
     return analyze_btn, all_set, form_data
 
 
