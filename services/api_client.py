@@ -9,7 +9,8 @@ Requires the backend to be running: uvicorn backend.main:app --port 8080
 import requests
 
 # API_BASE = "http://localhost:8080"
-API_BASE = "http://127.0.0.1:8080"
+# API_BASE = "http://127.0.0.1:8080"
+API_BASE = "https://traffic-backend-jlzd.onrender.com"
 
 
 def _url(path: str) -> str:
