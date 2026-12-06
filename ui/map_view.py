@@ -5,12 +5,22 @@ ui/map_view.py — Folium map with Google Maps-style markers and routes.
 import folium
 from folium.plugins import Fullscreen
 import streamlit as st
-from config import AHMEDABAD_CENTER, DEFAULT_ZOOM, ROUTE_COLORS, GM_GREEN, GM_BLUE, GM_RED
+from config import (
+    AHMEDABAD_CENTER,
+    DEFAULT_ZOOM,
+    ROUTE_COLORS,
+    GM_GREEN,
+    GM_BLUE,
+    GM_RED,
+    MAP_TILE_URL,
+    MAP_TILE_ATTR,
+    MAP_TILE_MAX_NATIVE_ZOOM,
+    SATELLITE_TILE_URL,
+    DARK_TILE_URL,
+    DARK_TILE_MAX_NATIVE_ZOOM,
+)
 
 PREVIEW_COLOR = "#9aa0a6"
-
-_VOYAGER = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-_CARTO_ATTR = '&copy; <a href="https://carto.com/">CARTO</a>'
 
 
 def _pin_icon(color: str, label: str):
@@ -78,38 +88,30 @@ def build_map():
 
     # Tile layers — Map is default, others available via layer control
     folium.TileLayer(
-        tiles=_VOYAGER, attr=_CARTO_ATTR, name="Map", show=True,
+        tiles=MAP_TILE_URL,
+        attr=MAP_TILE_ATTR,
+        name="Map",
+        show=True,
+        max_native_zoom=MAP_TILE_MAX_NATIVE_ZOOM,
+        max_zoom=19,
     ).add_to(m)
     folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri", name="Satellite", show=False,
+        tiles=SATELLITE_TILE_URL,
+        attr="Esri",
+        name="Satellite",
+        show=False,
     ).add_to(m)
     folium.TileLayer(
-        tiles="CartoDB dark_matter", name="Dark", show=False,
+        tiles=DARK_TILE_URL,
+        attr=MAP_TILE_ATTR,
+        name="Dark",
+        show=False,
+        max_native_zoom=DARK_TILE_MAX_NATIVE_ZOOM,
+        max_zoom=19,
     ).add_to(m)
     folium.LayerControl(position="topright", collapsed=True).add_to(m)
 
     Fullscreen(position="topright").add_to(m)
-
-    # All active incidents — try API first, fallback to DB
-    try:
-        try:
-            from services.api_client import list_incidents
-            active_incidents = list_incidents(status="active")
-        except Exception:
-            from backend.database import init_db, get_active_incidents
-            init_db()
-            active_incidents = get_active_incidents()
-        for inc in active_incidents:
-            # Don't duplicate the one currently being created if they match exactly
-            if st.session_state.crash_lat != inc["crash_lat"] or st.session_state.crash_lng != inc["crash_lng"]:
-                folium.Marker(
-                    [inc["crash_lat"], inc["crash_lng"]],
-                    icon=_crash_icon(),
-                    tooltip=f"Active Incident — {inc.get('blocked_street', 'Unknown')} ({inc.get('severity_score', '?')}/10)",
-                ).add_to(m)
-    except Exception:
-        pass
 
     # Start pin
     if st.session_state.start_lat is not None:

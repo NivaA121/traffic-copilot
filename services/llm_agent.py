@@ -10,7 +10,7 @@ import os
 from groq import Groq
 from config import GROQ_MODEL
 
-VISION_MODEL = "llama-3.2-90b-vision-preview"
+VISION_MODEL = GROQ_MODEL
 
 
 def _get_client():

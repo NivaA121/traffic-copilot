@@ -77,8 +77,10 @@ export default function MapView({ incidents, waypoints, routes, activeRoute = 0,
       <LayersControl position="topright">
         <LayersControl.BaseLayer checked name="Map">
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+            attribution="Tiles &copy; Esri"
+            maxNativeZoom={17}
+            maxZoom={19}
           />
         </LayersControl.BaseLayer>
         <LayersControl.BaseLayer name="Satellite">
@@ -89,8 +91,10 @@ export default function MapView({ incidents, waypoints, routes, activeRoute = 0,
         </LayersControl.BaseLayer>
         <LayersControl.BaseLayer name="Dark">
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+            attribution="Tiles &copy; Esri"
+            maxNativeZoom={16}
+            maxZoom={19}
           />
         </LayersControl.BaseLayer>
       </LayersControl>

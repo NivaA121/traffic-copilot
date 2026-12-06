@@ -6,8 +6,16 @@ Configuration constants for the Traffic Incident Co-Pilot.
 AHMEDABAD_CENTER = (23.0225, 72.5714)
 DEFAULT_ZOOM = 13
 
+# ── Map Tile Layers (keyless) ─────────────────────────────────
+MAP_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+MAP_TILE_ATTR = "Tiles &copy; Esri"
+MAP_TILE_MAX_NATIVE_ZOOM = 17
+SATELLITE_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+DARK_TILE_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+DARK_TILE_MAX_NATIVE_ZOOM = 16
+
 # ── Groq LLM ─────────────────────────────────────────────────
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "qwen/qwen3.8-27b"
 
 # ── Road Network ──────────────────────────────────────────────
 GRAPH_CACHE_FILE = "ahmedabad_drive.graphml"

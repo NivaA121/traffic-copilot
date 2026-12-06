@@ -6,10 +6,18 @@ Shows active incidents, user start/end, and rerouted paths.
 import folium
 from folium.plugins import Fullscreen
 import streamlit as st
-from config import AHMEDABAD_CENTER, DEFAULT_ZOOM, ROUTE_COLORS, GM_GREEN, GM_BLUE, GM_RED
-
-_VOYAGER = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-_CARTO_ATTR = '&copy; <a href="https://carto.com/">CARTO</a>'
+from config import (
+    AHMEDABAD_CENTER,
+    DEFAULT_ZOOM,
+    ROUTE_COLORS,
+    GM_GREEN,
+    GM_BLUE,
+    GM_RED,
+    MAP_TILE_URL,
+    MAP_TILE_ATTR,
+    MAP_TILE_MAX_NATIVE_ZOOM,
+    SATELLITE_TILE_URL,
+)
 
 
 def _pin_icon(color: str, label: str):
@@ -65,10 +73,19 @@ def build_user_map(active_incidents: list):
 
     m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True)
 
-    folium.TileLayer(tiles=_VOYAGER, attr=_CARTO_ATTR, name="Map", show=True).add_to(m)
     folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri", name="Satellite", show=False,
+        tiles=MAP_TILE_URL,
+        attr=MAP_TILE_ATTR,
+        name="Map",
+        show=True,
+        max_native_zoom=MAP_TILE_MAX_NATIVE_ZOOM,
+        max_zoom=19,
+    ).add_to(m)
+    folium.TileLayer(
+        tiles=SATELLITE_TILE_URL,
+        attr="Esri",
+        name="Satellite",
+        show=False,
     ).add_to(m)
     folium.LayerControl(position="topright", collapsed=True).add_to(m)
     Fullscreen(position="topright").add_to(m)
